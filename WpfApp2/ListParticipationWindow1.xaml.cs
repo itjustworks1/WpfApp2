@@ -24,18 +24,17 @@ namespace WpfApp2
     {
 
         _1135крыловСистемаУправленияТренировкамиСпортсменовContext db;
-        private Athlete selectedAthlete;
-        private Training selectedTraining;
         private Participation selectedParticipation;
+        private List<Participation> participations = new();
+        private List<Training> trainings = new();
+        private List<Athlete> athletes = new();
 
         public event PropertyChangedEventHandler? PropertyChanged;
         void Signal([CallerMemberName] string prop = null) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
 
-        public List<Athlete> Athletes { get; set; } = new();
-        public Athlete SelectedAthlete { get => selectedAthlete; set { selectedAthlete = value; Signal(); } }
-        public List<Training> Trainings { get; set; } = new();
-        public Training SelectedTraining { get => selectedTraining; set { selectedTraining = value; Signal(); } }
-        public List<Participation> Participations { get; set; } = new();
+        public List<Athlete> Athletes { get => athletes; set { athletes = value; Signal(); } }
+        public List<Training> Trainings { get => trainings; set { trainings = value; Signal(); } }
+        public List<Participation> Participations { get => participations; set { participations = value; Signal(); } }
         public Participation SelectedParticipation { get => selectedParticipation; set { selectedParticipation = value; Signal(); } }
         public ListParticipationWindow1()
         {
@@ -50,16 +49,46 @@ namespace WpfApp2
         private void Button_Click(object sender, RoutedEventArgs e)
         {
 
+            db = new _1135крыловСистемаУправленияТренировкамиСпортсменовContext();
+            Participation newObj = new Participation();
+            newObj.IdAthlete = SelectedParticipation.IdAthlete;
+            newObj.IdAthleteNavigation = SelectedParticipation.IdAthleteNavigation;
+            newObj.IdTraining = SelectedParticipation.IdTraining;
+            newObj.IdTrainingNavigation = SelectedParticipation.IdTrainingNavigation;
+
+
+            newObj.IdAthlete = newObj.IdAthleteNavigation.Id;
+            newObj.IdAthleteNavigation = null;
+            newObj.IdTraining = newObj.IdTrainingNavigation.Id;
+            newObj.IdTrainingNavigation = null;
+            db.Participations.Add(newObj);
+            db.SaveChanges();
+            SelectedParticipation = new Participation();
+            SelectProducts();
         }
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
-
+            db.SaveChanges();
         }
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
+            if (MessageBox.Show("Точно????", "Заголовок", MessageBoxButton.YesNoCancel) == MessageBoxResult.Yes)
+            {
+                db.Participations.Remove(SelectedParticipation);
+                db.SaveChanges();
 
+                SelectProducts();
+            }
+        }
+        public void SelectProducts()
+        {
+            var query = db.Participations
+                       .Include(s => s.IdAthleteNavigation)
+                       .Include(s => s.IdTrainingNavigation);
+
+            Participations = query.ToList();
         }
     }
 }

@@ -42,16 +42,32 @@ namespace WpfApp2
         private void Button_Click(object sender, RoutedEventArgs e)
         {
 
+            db = new _1135крыловСистемаУправленияТренировкамиСпортсменовContext();
+            db.SaveChanges();
+            SelectedTypeOfTraining = new TypeOfTraining();
+            SelectProducts();
         }
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
 
+            db.SaveChanges();
         }
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
+            if (MessageBox.Show("Точно????", "Заголовок", MessageBoxButton.YesNoCancel) == MessageBoxResult.Yes)
+            {
+                db.TypeOfTrainings.Remove(SelectedTypeOfTraining);
+                db.SaveChanges();
 
+                SelectProducts();
+            }
+        }
+        public void SelectProducts()
+        {
+
+            TypeOfTrainings = db.TypeOfTrainings.ToList();
         }
     }
 }

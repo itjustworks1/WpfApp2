@@ -45,8 +45,6 @@ namespace WpfApp2
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             db = new _1135крыловСистемаУправленияТренировкамиСпортсменовContext();
-            // чаще должен быть вариант, что DbContext уже содержит существующие данные
-            // метод Add добавляет всю иерархию объекта в отслеживание
             db.AthleteCategories.Add(SelectedAthleteCategory);
             db.SaveChanges();
             SelectedAthleteCategory = new AthleteCategory();

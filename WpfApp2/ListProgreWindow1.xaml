@@ -23,7 +23,7 @@
                 </Grid.RowDefinitions>
                 <StackPanel>
                     <TextBlock FontSize="17" Text="Тренировка" Margin="10,0"/>
-                    <ComboBox ItemsSource="{Binding Participations}" SelectedItem="{Binding SelectedParticipation}" FontSize="20" Margin="10">
+                    <ComboBox ItemsSource="{Binding Participations}" SelectedItem="{Binding SelectedProgre.IdParticipationNavigation}" FontSize="20" Margin="10">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">

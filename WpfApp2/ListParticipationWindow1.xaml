@@ -13,7 +13,7 @@
         </Grid.ColumnDefinitions>
         <StackPanel>
             <TextBlock FontSize="17" Text="Спортсмен" Margin="10,0"/>
-            <ComboBox ItemsSource="{Binding Athletes}" SelectedItem="{Binding SelectedAthlete}" FontSize="20" Margin="10">
+            <ComboBox ItemsSource="{Binding Athletes}" SelectedItem="{Binding SelectedParticipation.IdAthleteNavigation}" FontSize="20" Margin="10">
                 <ComboBox.ItemTemplate>
                     <DataTemplate>
                         <TextBlock Text="{Binding LastName}"/>
@@ -21,7 +21,7 @@
                 </ComboBox.ItemTemplate>
             </ComboBox>
             <TextBlock FontSize="17" Text="Тренировка" Margin="10,0"/>
-            <ComboBox ItemsSource="{Binding Trainings}" SelectedItem="{Binding SelectedTraining}" FontSize="20" Margin="10">
+            <ComboBox ItemsSource="{Binding Trainings}" SelectedItem="{Binding SelectedParticipation.IdTrainingNavigation}" FontSize="20" Margin="10">
                 <ComboBox.ItemTemplate>
                     <DataTemplate>
                         <TextBlock Text="{Binding Title}"/>

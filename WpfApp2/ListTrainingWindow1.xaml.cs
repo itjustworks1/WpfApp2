@@ -33,8 +33,7 @@ namespace WpfApp2
         public List<Training> Trainings { get; set; } = new();
         public Training SelectedTraining { get => selectedTraining; set { selectedTraining = value; Signal(); } }
         public List<TypeOfTraining> TypeOfTrainings { get; set; } = new();
-        public TypeOfTraining SelectedTypeOfTraining { get => selectedTypeOfTraining; set { selectedTypeOfTraining = value; Signal(); } }
-
+        
         public ListTrainingWindow1()
         {
             InitializeComponent();
@@ -52,17 +51,42 @@ namespace WpfApp2
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
+            db = new _1135крыловСистемаУправленияТренировкамиСпортсменовContext();
+            Training newObj = new Training();
+            newObj.IdTypeOfTraining = SelectedTraining.IdTypeOfTraining;
+            newObj.IdTypeOfTrainingNavigation = SelectedTraining.IdTypeOfTrainingNavigation;
 
+
+            newObj.IdTypeOfTraining = newObj.IdTypeOfTrainingNavigation.Id;
+            newObj.IdTypeOfTrainingNavigation = null;
+            db.Training.Add(newObj);
+            db.SaveChanges();
+            SelectedTraining = new Training();
+            SelectProducts();
         }
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
 
+            db.SaveChanges();
         }
 
         private void Button_Click_3(object sender, RoutedEventArgs e)
         {
+            if (MessageBox.Show("Точно????", "Заголовок", MessageBoxButton.YesNoCancel) == MessageBoxResult.Yes)
+            {
+                db.Training.Remove(SelectedTraining);
+                db.SaveChanges();
 
+                SelectProducts();
+            }
+        }
+        public void SelectProducts()
+        {
+            var query = db.Training
+                       .Include(s => s.IdTypeOfTrainingNavigation);
+
+            Trainings = query.ToList();
         }
     }
 }

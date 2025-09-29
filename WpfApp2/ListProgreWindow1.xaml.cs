@@ -25,15 +25,14 @@ namespace WpfApp2
 
         _1135крыловСистемаУправленияТренировкамиСпортсменовContext db;
         private Progre selectedProgre;
-        private Training selectedTraining;
-        private Participation selectedParticipation;
+        private List<Progre> progress = new();
+        private List<Participation> participations = new();
 
         public event PropertyChangedEventHandler? PropertyChanged;
         void Signal([CallerMemberName] string prop = null) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
 
-        public List<Participation> Participations { get; set; } = new();
-        public Participation SelectedParticipation { get => selectedParticipation; set { selectedParticipation = value; Signal(); } }
-        public List<Progre> Progress { get; set; } = new();
+        public List<Participation> Participations { get => participations; set { participations = value; Signal(); } }
+        public List<Progre> Progress { get => progress; set { progress = value; Signal(); } }
         public Progre SelectedProgre { get => selectedProgre; set { selectedProgre = value; Signal(); } }
         public ListProgreWindow1()
         {
@@ -46,17 +45,41 @@ namespace WpfApp2
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
+            db = new _1135крыловСистемаУправленияТренировкамиСпортсменовContext();
+            Progre newObj = new Progre();
+            newObj.IdParticipation = SelectedProgre.IdParticipation;
+            newObj.IdParticipationNavigation = SelectedProgre.IdParticipationNavigation;
 
+
+            newObj.IdParticipation = newObj.IdParticipationNavigation.Id;
+            newObj.IdParticipationNavigation = null;
+            db.Progres.Add(newObj);
+            db.SaveChanges();
+            SelectedProgre = new Progre();
+            SelectProducts();
         }
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
-
+            db.SaveChanges();
         }
 
         private void Button_Click_3(object sender, RoutedEventArgs e)
         {
+            if (MessageBox.Show("Точно????", "Заголовок", MessageBoxButton.YesNoCancel) == MessageBoxResult.Yes)
+            {
+                db.Progres.Remove(SelectedProgre);
+                db.SaveChanges();
 
+                SelectProducts();
+            }
+        }
+        public void SelectProducts()
+        {
+            var query = db.Progres
+                       .Include(s => s.IdParticipationNavigation);
+
+            Progress = query.ToList();
         }
     }
 }
